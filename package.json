@@ -1,0 +1,29 @@
+{
+  "name": "originproof",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "originproof": "./dist/src/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "postbuild": "node -e \"const fs=require('fs');const f='dist/src/cli.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!')){fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c);}\"",
+    "start": "node dist/src/server.js",
+    "test": "node --test dist/tests/core.test.js dist/tests/server.test.js dist/tests/cli.test.js"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.3.2",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12"
+  }
+}

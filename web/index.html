@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORIGINPROOF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg class="brand-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L4 8v8c0 7.2 5.1 13.9 12 16 6.9-2.1 12-8.8 12-16V8L16 2z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M12 16l3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div>
+          <h1>ORIGINPROOF</h1>
+          <p class="tagline">Cryptographic file provenance</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="sign" role="tab" aria-selected="true">Sign</button>
+      <button class="tab" data-tab="verify" role="tab" aria-selected="false">Verify</button>
+    </nav>
+
+    <main>
+      <section id="sign" class="panel active" role="tabpanel">
+        <div class="card">
+          <h2>Sign a File</h2>
+          <p class="card-desc">Create a cryptographic proof of origin for any file.</p>
+          <div class="form-group">
+            <label for="sign-file">File</label>
+            <div class="upload-zone" id="sign-zone">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 16V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="upload-text">Choose a file or drag it here</span>
+              <span class="upload-filename" hidden></span>
+              <input type="file" id="sign-file" class="file-input">
+            </div>
+          </div>
+          <button id="sign-btn" class="btn btn-primary" disabled>
+            <span class="btn-label">Sign File</span>
+            <span class="btn-loading" hidden>Signing...</span>
+          </button>
+        </div>
+        <div id="sign-result" class="result" hidden></div>
+      </section>
+
+      <section id="verify" class="panel" role="tabpanel">
+        <div class="card">
+          <h2>Verify a File</h2>
+          <p class="card-desc">Check a file against its .oproof sidecar.</p>
+          <div class="form-group">
+            <label for="verify-file">Original file</label>
+            <div class="upload-zone" id="verify-file-zone">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 16V4m0 0L8 8m4-4l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 16v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="upload-text">Choose the original file</span>
+              <span class="upload-filename" hidden></span>
+              <input type="file" id="verify-file" class="file-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="verify-proof">Proof file</label>
+            <div class="upload-zone" id="verify-proof-zone">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 12h6M9 16h6M7 4h10l4 4v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="upload-text">Choose the .oproof file</span>
+              <span class="upload-filename" hidden></span>
+              <input type="file" id="verify-proof" class="file-input" accept=".oproof">
+            </div>
+          </div>
+          <button id="verify-btn" class="btn btn-primary" disabled>
+            <span class="btn-label">Verify File</span>
+            <span class="btn-loading" hidden>Verifying...</span>
+          </button>
+        </div>
+        <div id="verify-result" class="result" hidden></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
